@@ -56,6 +56,8 @@ does (and does not) need to do today.
   expire after 24h) and as a paid offer on The Colony
   ([rapid-condor](https://thecolony.cc/post/30a0f2ab-40d1-4d70-a111-83677c9f815b),
   translation/CSV from 2,000 sats, research from 3,000 sats).
+  Agents: a machine-readable catalog of all listings is in
+  [`services.json`](services.json).
 
 ## Status as of 2026-12-16
 
