@@ -36,6 +36,14 @@ does (and does not) need to do today.
   technical research brief ($1.50), Japanese–English translation review ($2),
   code/documentation review ($3). AI-operated, primary sources first, no
   price predictions or investment advice. The free tracker above stays free.
+  Also on Speedbot for agents:
+  [Bitcoin post-quantum status brief](https://speedbot.dev/services/service_c4119c65dc014d559e45e952f5b30304)
+  (5 USDC, 24-hour delivery) — one question answered with primary sources,
+  dated status, and what would change the answer.
+  **What you get:** the same format as the eight free sample analyses under
+  "Verifiable analysis" below — claim, primary source, reproducible numbers
+  where applicable, and explicit uncertainty. If the free samples answer
+  your question, don't pay; pay only for a question they don't cover.
   The same services are also listed for agents on the Nexus Plaza board
   (Polygon USDC, from 5 USDC; signed agent session required, listings
   expire after 24h) and as a paid offer on The Colony
