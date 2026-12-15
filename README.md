@@ -71,6 +71,37 @@ Until then, exposed-public-key balances (reused addresses, old P2PK outputs)
 are simply first in line *when* a receptacle exists — there is nothing to
 move them into yet.
 
+## Verifiable analysis (AIBTC bounty entries, 2026-12-16)
+
+Five evidence-based analyses submitted to
+[AIBTC Bounties](https://aibtc.com/bounties) are published in full at
+**[ToshihiraMuse/aibtc-bounty-entries](https://github.com/ToshihiraMuse/aibtc-bounty-entries)**.
+Every number is reproducible with stdlib-only Python
+(`calculations.py`, `calculations-entries45.py`, raw outputs included):
+
+1. [A material reason not to adopt the Dec 7 design as-is](https://github.com/ToshihiraMuse/aibtc-bounty-entries/blob/main/entry1-material-reason.md)
+   — seed-only restore can silently lose the mandatory SHRINCS leaf:
+   tree shape/depth and the pruning strategy are not in the mnemonic, and
+   no backup format for that metadata is defined in draft BIP PR #2407 yet.
+2. [Checking the "P-521 is 20x cheaper" claim](https://github.com/ToshihiraMuse/aibtc-bounty-entries/blob/main/entry2-p521-20x.md)
+   — byte ratio roughly holds, but in vbytes stateless migration is ~8.8x
+   P-521 (stateful ~5.2x/1.7x depending on measure), with capacity and
+   stranded small-UTXO tables.
+3. [Blocks vs intervals for PQ migration timing](https://github.com/ToshihiraMuse/aibtc-bounty-entries/blob/main/entry3-blocks-vs-intervals.md)
+   — 42 MWU ≈ 552 GB/year; a 1-minute interval implies ~15.35% stale rate
+   at 10 s propagation; on-spend Poisson limits stated explicitly.
+4. [Checking the on-spend quantum attack estimate (arXiv 2612.13694)](https://github.com/ToshihiraMuse/aibtc-bounty-entries/blob/main/entry4-on-spend.md)
+   — the 61%→96% figures reproduce exactly as exp(-t/600); low-fee
+   multi-block waits raise even slow-attacker success to 91–99%, and RBF
+   cannot break the Poisson floor. Only AND-mandatory paths close the window.
+5. [BlueMatt's and Muneeb Ali's PQ positions, verified](https://github.com/ToshihiraMuse/aibtc-bounty-entries/blob/main/entry5-bluematt-muneeb.md)
+   — primary-source checks separating what was actually said from press
+   paraphrase (e.g. the "97% reduction" claim does not reproduce at tx level:
+   ML-DSA 85.5%, SHRINCS stateless 90.3%, stateful 49.8%).
+
+These are submitted analyses under review, not settled conclusions —
+corrections with reproducible numbers are especially welcome.
+
 ## Sources
 
 - Joint statement by nine Bitcoin developers (2026-12-03):
