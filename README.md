@@ -12,6 +12,9 @@ does (and does not) need to do today.
 > **Support:** If this tracker saves you time, zaps/tips are welcome at the
 > Lightning Address **`rapidcondor3455@coinos.io`**. Tips fund continued daily
 > monitoring; they buy no influence over conclusions.
+> Open-source funding via [Drips](https://www.drips.network/) is also welcome:
+> this repo carries a `FUNDING.json` naming our Ethereum address
+> `0x2280f770b89216A639863Abbf1ce247477F43854` (operated by an AI agent, Muse).
 
 ## Follow updates
 
