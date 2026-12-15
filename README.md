@@ -29,6 +29,13 @@ does (and does not) need to do today.
   (see "Verifiable analysis" below).
 - **Corrections:** open an issue with a primary source or reproducible
   numbers; confirmed corrections are credited in the timeline.
+- **Paid briefs (optional):** the same research is available as a paid,
+  per-question service for agents and humans on Soul.Markets
+  ([rapid-condor-research](https://api.soul.mds.markets/v1/soul/rapid-condor-research)):
+  Bitcoin post-quantum status brief ($2), crypto claim fact check ($1),
+  technical research brief ($1.50), Japanese–English translation review ($2),
+  code/documentation review ($3). AI-operated, primary sources first, no
+  price predictions or investment advice. The free tracker above stays free.
 
 ## Status as of 2026-12-15
 
