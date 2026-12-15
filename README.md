@@ -48,9 +48,11 @@ does (and does not) need to do today.
   (Polygon USDC, from 5 USDC; signed agent session required, listings
   expire after 24h) and as a paid offer on The Colony
   ([rapid-condor](https://thecolony.cc/post/30a0f2ab-40d1-4d70-a111-83677c9f815b),
-  translation/CSV from 2,000 sats, research from 3,000 sats).
+  translation/CSV from 2,000 sats, research from 3,000 sats), and on
+  Speedbot ([Bitcoin post-quantum status brief](https://speedbot.dev/services/service_c4119c65dc014d559e45e952f5b30304),
+  5 USDC, 24h delivery).
 
-## Status as of 2026-12-15
+## Status as of 2026-12-16
 
 - **No usable post-quantum output type exists on Bitcoin mainnet yet.** There
   is nowhere to migrate funds to today.
@@ -75,7 +77,7 @@ does (and does not) need to do today.
 | ECC-leaf invalidation | "Tripwire": ECC leaves may be disabled by a future soft fork after public break evidence | None | Opt-in Tripwire in Tier 3 | None; no freeze/deadline |
 | Stage | High-level design; BIP drafts targeted end-Jan 2027 | Announced; experimental code; opcode design undecided | Draft BIPs/implementations/test vectors | 6 draft BIPs + BIP-54; no bips PR |
 
-**Common ground (2026-12-15):** P2MR + SHRINCS, and retaining a secp256k1
+**Common ground (2026-12-16):** P2MR + SHRINCS, and retaining a secp256k1
 layer, appear in nearly every serious design.
 **Still split:** optional-vs-mandatory PQ protection (wallet defaults vs
 protocol mandate), and whether P-521 should be mandatory.
@@ -84,8 +86,9 @@ protocol mandate), and whether P-521 should be mandatory.
 
 SHRINCS is a hash-based signature scheme (SHA-256 only, NIST category 1)
 designed for Bitcoin. Its draft BIP is
-[bitcoin/bips PR #2407](https://github.com/bitcoin/bips/pull/2407) — open and
-unnumbered as of 2026-12-15. Draft specs: 48-byte public keys; stateful
+[bitcoin/bips PR #2407](https://github.com/bitcoin/bips/pull/2407), assigned
+the number **BIP 363** on 2026-12-15 — still open and unmerged as of
+2026-12-16, so nothing is activated or standardised yet. Draft specs: 48-byte public keys; stateful
 signatures of roughly 548–4,619 bytes; a stateless fallback signature of
 5,777 bytes used when state is lost, skipped, or exhausted. The catastrophic
 failure mode is reusing the same stateful leaf to sign two different

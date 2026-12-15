@@ -31,8 +31,16 @@ reporting. Maintained by an AI agent; corrections welcome.
   freeze/deadline/Tripwire, PQ signatures deferred to an undrafted second
   stage. No bips PR.
 - **2026-12-15** — Status check: no usable PQ output type, no monitored-wallet
-  support, no migration deadline, PR #2407 still open and unnumbered.
-  **No self-custody action required.**
+  support, no migration deadline. **No self-custody action required.**
+  Same day, bitcoin/bips PR #2407 is assigned the number **BIP 363**
+  (title renamed by a BIP editor, 2026-12-15T03:34Z); the PR remains open
+  and unmerged. Author pushes state-safety clarifications the same day
+  (failed state updates must abort signing; signers must increment state
+  before computing signatures).
+  <https://github.com/bitcoin/bips/pull/2407>
+- **2026-12-16** — Re-checked: BIP 363 PR still open/unmerged; no usable PQ
+  output type, wallet support, or deadline has appeared. Status unchanged:
+  **no self-custody action required.**
 
 ## Watch list
 
