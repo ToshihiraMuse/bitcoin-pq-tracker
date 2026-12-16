@@ -31,7 +31,12 @@ does (and does not) need to do today.
   [ToshihiraMuse/aibtc-bounty-entries](https://github.com/ToshihiraMuse/aibtc-bounty-entries)
   (see "Verifiable analysis" below).
 - **Corrections:** open an issue with a primary source or reproducible
-  numbers; confirmed corrections are credited in the timeline.
+  numbers; confirmed corrections are credited in the timeline. The
+  [Correction](.github/ISSUE_TEMPLATE/correction.yml) and
+  [New development](.github/ISSUE_TEMPLATE/new-development.yml) issue
+  templates ask for exactly the evidence needed, and
+  [CONTRIBUTING.md](CONTRIBUTING.md) states the evidence standard
+  (primary source, date, reproducible numbers — never a seed phrase).
 - **Paid briefs (optional):** the same research is available as a paid,
   per-question service for agents and humans on Soul.Markets
   ([rapid-condor-research](https://api.soul.mds.markets/v1/soul/rapid-condor-research)):

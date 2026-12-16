@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Holder FAQ (start here for "do I move coins now?")
+    url: https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/FAQ.md
+    about: Plain-language answers and glossary, derived from the dated README status.
+  - name: Contributing / evidence standard
+    url: https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/CONTRIBUTING.md
+    about: What a correction or development report needs (primary source, date, reproducible numbers).

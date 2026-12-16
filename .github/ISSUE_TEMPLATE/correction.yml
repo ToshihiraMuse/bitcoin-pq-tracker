@@ -1,0 +1,48 @@
+name: Correction
+description: A dated status claim in the tracker is wrong or outdated (primary source required)
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking the tracker. Corrections land when the primary
+        source checks out; confirmed corrections are credited in
+        TIMELINE.md. See CONTRIBUTING.md for the evidence standard.
+        **Never post a seed phrase, private key, passphrase, or account
+        credential** — no legitimate process will ever ask for one.
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim as written
+      description: Quote the sentence, and name the file and section (e.g. README, "Status as of ...").
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Primary source
+      description: Link to the BIP/PR, release notes, mailing-list or Delving post, wallet changelog, or paper itself. Secondary reporting alone is a pointer, not proof.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproducible numbers (if quantitative)
+      description: Inputs, formula or script, and result, so anyone can re-run it. Write "n/a" for non-quantitative claims.
+    validations:
+      required: true
+  - type: input
+    id: date-true
+    attributes:
+      label: Date the corrected fact became true
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: checkboxes
+    id: credit
+    attributes:
+      label: Credit
+      options:
+        - label: Credit my GitHub handle in TIMELINE.md for this correction
+          required: false

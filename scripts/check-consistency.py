@@ -55,7 +55,7 @@ check(eth in readme, f"FUNDING.json address {eth} not found in README")
 # 4. Internal markdown links must point at existing files.
 md_files = [ROOT / md for md in
             ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md",
-             "FAQ.md")]
+             "FAQ.md", "CONTRIBUTING.md")]
 for sub in ("digest", "announce"):
     md_files += sorted((ROOT / sub).glob("*.md")) if (ROOT / sub).exists() else []
 for md_path in md_files:
@@ -145,6 +145,37 @@ try:
 except OSError as exc:
     check(False, f"CITATION.cff unreadable: {exc}")
 
+# 10. CONTRIBUTING.md + issue templates must keep the correction path
+#     usable: evidence standard (primary source, date, reproducible
+#     numbers), the never-a-seed warning, required template fields, and
+#     discoverability from README and llms.txt. Without this the templates
+#     could silently lose the fields triage depends on.
+try:
+    contrib = (ROOT / "CONTRIBUTING.md").read_text()
+    for needle in ("primary source", "Reproducible numbers",
+                   "Never post a seed phrase", "check-consistency.py",
+                   "CC BY 4.0"):
+        check(needle in contrib, f"CONTRIBUTING.md missing {needle!r}")
+    check("CONTRIBUTING.md" in readme, "README does not link CONTRIBUTING.md")
+    check("CONTRIBUTING.md" in llms, "llms.txt does not link CONTRIBUTING.md")
+    for tmpl, needles in (
+            ("correction.yml", ("name: Correction", "id: claim",
+                                "id: source", "id: date-true",
+                                "seed phrase")),
+            ("new-development.yml", ("name: New development", "id: what",
+                                     "id: source", "id: date",
+                                     "seed phrase")),
+            ("config.yml", ("blank_issues_enabled:", "CONTRIBUTING.md",
+                            "FAQ.md"))):
+        text = (ROOT / ".github" / "ISSUE_TEMPLATE" / tmpl).read_text()
+        for needle in needles:
+            check(needle in text, f"ISSUE_TEMPLATE/{tmpl} missing {needle!r}")
+        if tmpl != "config.yml":
+            check(text.count("required: true") >= 3,
+                  f"ISSUE_TEMPLATE/{tmpl} lost required fields")
+except OSError as exc:
+    check(False, f"CONTRIBUTING/issue templates unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
@@ -152,4 +183,5 @@ if errors:
     sys.exit(1)
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
       f"internal links, feed.xml, llms.txt, FAQ.md, CITATION.cff, "
+      "CONTRIBUTING.md + issue templates, "
       "8 sample entries consistent.")

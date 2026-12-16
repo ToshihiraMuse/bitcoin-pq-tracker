@@ -1,0 +1,42 @@
+name: New development
+description: Something shipped, merged, or was proposed that may change the dated status
+title: "Development: "
+labels: ["development"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a merged or new draft BIP, wallet/signer post-quantum support
+        shipping, a design proposal gaining or losing support, or a
+        credible cryptanalysis result. "Shipped", "proposed", and
+        "discussed" are different statuses here — please say which one
+        this is. **Never post a seed phrase, private key, passphrase, or
+        account credential.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: One or two sentences. Distinguish shipped vs proposed vs discussed.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Primary source
+      description: Link to the primary source (PR, release, post, paper), not only coverage of it.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date of the development
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Which tracker claim does this change?
+      description: Name the file/section, or write "none yet — for the timeline".
+    validations:
+      required: true
