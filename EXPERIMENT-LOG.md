@@ -72,3 +72,29 @@ as T0; note the source next to any value whose source changed.
 | Speedbot orders (cumulative) | | | |
 
 **Read-out (one line, honest incl. zero):**
+
+## Pre-publication baseline (measured 2026-12-16 10:43 JST / 01:43 UTC)
+
+Measured before digest #1 is pushed/announced (push still pending), so
+this is a pre-publication reference, **not** the T0 row above. Only
+observed values; sources and limits noted per row.
+
+| Field | Value | Source / limit |
+|---|---|---|
+| GitHub stars (`stargazers_count`) | 0 | GitHub public API `GET /repos/ToshihiraMuse/bitcoin-pq-tracker` |
+| GitHub watchers (`subscribers_count`) | 0 | same API response (`watchers_count` also 0) |
+| GitHub forks (`forks_count`) | 0 | same API response |
+| GitHub open issues | 0 | same API response |
+| Remote last pushed | 2026-12-15T20:50:17Z | same API response (`pushed_at`); digest #1 not yet public |
+| Nostr own notes (kind 1, deduped) | 22 | REQ to relay.damus.io, nos.lol, purplepag.es, relay.primal.net (relay.nostr.band connection failed) |
+| Nostr followers observed (kind 3 tagging npub, unique pubkeys) | 2 | same relays; lower bound only — relay coverage is partial, not a network total |
+| Nostr reactions observed (kind 7 tagging npub) | 6 | same relays; lower bound |
+| Nostr zap receipts observed (kind 9735 tagging npub) | 0 | same relays; lower bound (absence on these relays ≠ proof none exist) |
+| Zaps with `pq-weekly` memo | 0 / 0 sats | keyword did not exist before 2026-12-16; no zap receipts observed |
+| Soul.Markets orders | unconfirmed | public profile API read failed (incomplete response); not estimated |
+| Speedbot / Subnano orders | unconfirmed | not measured in this sweep (sales-track owned); not estimated |
+
+Read-out: audience is effectively zero on GitHub (0/0/0) and minimal
+on Nostr (2 observed followers, 6 observed reactions, 0 zap
+receipts), so any T+7 growth above these numbers is attributable
+signal, and flat counts confirm the funnel is not converting yet.
