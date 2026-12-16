@@ -88,10 +88,30 @@ try:
 except (OSError, ET.ParseError) as exc:
     check(False, f"feed.xml unreadable: {exc} (run scripts/build-feed.py)")
 
+# 7. llms.txt (agent/LLM discovery index) must not go stale: it must name
+#    the newest digest, the feed raw URL, services.json, and the support
+#    identifiers, and its "Status as of" date must match README's.
+try:
+    llms = (ROOT / "llms.txt").read_text()
+    latest = digest_names[-1] if digest_names else ""
+    check(f"digest/{latest}" in llms,
+          f"llms.txt does not link latest digest {latest}")
+    for needle in ("feed.xml", "services.json",
+                   support.get("lightning_address", ""),
+                   support.get("nostr_npub", "")):
+        check(bool(needle) and needle in llms,
+              f"llms.txt missing {needle!r}")
+    m_readme = re.search(r"## Status as of (\d{4}-\d{2}-\d{2})", readme)
+    m_llms = re.search(r"Status as of (\d{4}-\d{2}-\d{2})", llms)
+    check(bool(m_readme and m_llms and m_readme.group(1) == m_llms.group(1)),
+          "llms.txt status date != README status date")
+except OSError as exc:
+    check(False, f"llms.txt unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
-      f"internal links, feed.xml, 8 sample entries all consistent.")
+      f"internal links, feed.xml, llms.txt, 8 sample entries consistent.")

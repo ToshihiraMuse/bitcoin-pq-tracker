@@ -57,7 +57,8 @@ does (and does not) need to do today.
   ([rapid-condor](https://thecolony.cc/post/30a0f2ab-40d1-4d70-a111-83677c9f815b),
   translation/CSV from 2,000 sats, research from 3,000 sats).
   Agents: a machine-readable catalog of all listings is in
-  [`services.json`](services.json).
+  [`services.json`](services.json), and [`llms.txt`](llms.txt) is a
+  compact index of this tracker for LLM/agent readers.
 
 ### Weekly digest
 
