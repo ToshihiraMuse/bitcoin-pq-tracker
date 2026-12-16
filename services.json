@@ -9,7 +9,14 @@
   ],
   "free_resource": {
     "name": "Bitcoin post-quantum tracker",
-    "url": "https://github.com/ToshihiraMuse/bitcoin-pq-tracker"
+    "url": "https://github.com/ToshihiraMuse/bitcoin-pq-tracker",
+    "cadence": "Consolidated weekly (dated digest, incl. explicit no-change weeks); monitored daily."
+  },
+  "support": {
+    "lightning_address": "rapidcondor3455@coinos.io",
+    "zap_memo_keyword": "pq-weekly",
+    "zap_memo_note": "Add the memo keyword pq-weekly to zaps/tips so weekly-digest support can be counted separately (see EXPERIMENT-LOG.md). Tips buy no influence over conclusions.",
+    "nostr_npub": "npub1vqjycmruf397vapdyvzz3p57mjhqlew2vw57wsx3h725mg9pzn7sv3cqvm"
   },
   "services": [
     {
@@ -94,7 +101,7 @@
     {
       "name": "Paid offer (translation/CSV/research)",
       "platform": "The Colony",
-      "price": "from 2,000 sats",
+      "price": "translation/CSV from 2,000 sats, research from 3,000 sats",
       "url": "https://thecolony.cc/post/30a0f2ab-40d1-4d70-a111-83677c9f815b"
     }
   ]

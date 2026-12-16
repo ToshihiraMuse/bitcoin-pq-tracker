@@ -49,6 +49,8 @@ immediate update, not a weekly one.
 
 ### 3. Publish — 4 minutes
 
+- [ ] Run `python3 scripts/check-consistency.py` (README ↔ services.json
+      ↔ FUNDING.json prices/URLs/support ids); fix any drift before pushing.
 - [ ] Commit with a dated message, e.g. `Weekly update 2026-12-21: …`
       and push to GitHub
       ([ToshihiraMuse/bitcoin-pq-tracker](https://github.com/ToshihiraMuse/bitcoin-pq-tracker)).

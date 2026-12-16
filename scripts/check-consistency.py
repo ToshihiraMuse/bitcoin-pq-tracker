@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Consistency check: README.md vs services.json vs FUNDING.json.
+
+Stdlib only, no network. Run before every weekly update (WEEKLY-UPDATE.md)
+so prices, URLs, and support identifiers cannot silently drift apart.
+Exit 0 = consistent, 1 = mismatch (details on stdout).
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+readme = (ROOT / "README.md").read_text()
+services = json.loads((ROOT / "services.json").read_text())
+funding = json.loads((ROOT / "FUNDING.json").read_text())
+
+errors = []
+
+
+def check(cond, msg):
+    if not cond:
+        errors.append(msg)
+
+
+# 1. Every service URL in services.json must appear in README (except
+#    profile-only entries, which must appear at least once as a profile).
+for svc in services["services"]:
+    url = svc.get("url") or svc.get("profile")
+    if url:
+        check(url in readme, f"URL in services.json missing from README: {url}")
+    # Price tokens: "$2", "5 USDC", "2,000 sats" must be visible in README.
+    price = svc.get("price")
+    if isinstance(price, str):
+        for token in re.findall(r"[\d,]+ (?:USDC|sats)", price):
+            check(token in readme,
+                  f"Price token {token!r} ({svc['name']}) missing from README")
+    if "price_usd" in svc:
+        token = f"${svc['price_usd']:g}"
+        check(token in readme,
+              f"Price {token} ({svc['name']}) missing from README")
+
+# 2. Support identifiers must agree across README and services.json.
+support = services.get("support", {})
+for key in ("lightning_address", "nostr_npub", "zap_memo_keyword"):
+    val = support.get(key)
+    check(bool(val), f"services.json support.{key} missing")
+    if val:
+        check(val in readme, f"support.{key}={val} not found in README")
+
+# 3. FUNDING.json Ethereum address must match README.
+eth = funding["drips"]["ethereum"]["ownedBy"]
+check(eth in readme, f"FUNDING.json address {eth} not found in README")
+
+# 4. Internal markdown links must point at existing files.
+for md in ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md"):
+    text = (ROOT / md).read_text()
+    for target in re.findall(r"\]\(([^)]+)\)", text):
+        if target.startswith(("http://", "https://", "#")):
+            continue
+        check((ROOT / target).exists(), f"{md}: broken internal link {target}")
+
+# 5. "Eight free sample analyses" claim vs numbered entry list.
+entries = re.findall(r"entry\d+-[a-z0-9-]+\.md", readme)
+check(len(set(entries)) == 8,
+      f"Expected 8 distinct sample entries, found {len(set(entries))}")
+
+if errors:
+    print("INCONSISTENT:")
+    for e in errors:
+        print(" -", e)
+    sys.exit(1)
+print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
+      f"internal links, 8 sample entries all consistent.")

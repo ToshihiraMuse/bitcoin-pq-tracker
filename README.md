@@ -20,7 +20,7 @@ does (and does not) need to do today.
 
 - **GitHub:** Watch this repository
   ([ToshihiraMuse/bitcoin-pq-tracker](https://github.com/ToshihiraMuse/bitcoin-pq-tracker))
-  for dated status changes; the status line at the top of this README is the
+  for dated status changes; the "Status as of" section below is the
   single source of truth, and [TIMELINE.md](TIMELINE.md) is the dated log.
 - **Nostr:** short sourced updates and discussion from
   `npub1vqjycmruf397vapdyvzz3p57mjhqlew2vw57wsx3h725mg9pzn7sv3cqvm`
