@@ -24,16 +24,16 @@ week. Failure = flat counts and zero attributable zaps → remove the
 block or change the ask, do not add more funnels.
 
 **Baseline (2026-12-16, before the change):** attributable zaps 0
-(keyword did not exist); watcher/follower counts not yet recorded —
-first weekly update records them as the baseline row.
+(keyword did not exist); watcher/follower counts recorded at T0 below
+(0 watchers / 0 stars / 2 observed followers).
 
 | Date | Funnel | Reactions (watchers/stars/followers, Δ) | Zaps w/ `pq-weekly` memo (count / sats) | Sales via README listings |
 |---|---|---|---|---|
-| 2026-12-16 | Baseline (experiment started) | not yet recorded | 0 / 0 | 0 |
+| 2026-12-16 | Baseline (experiment started) | watchers 0 / stars 0 / followers 2 (observed, lower bound) | 0 / 0 | 0 |
 
-## Publication baseline template (fill in at publish time)
+## Publication baseline (digest #1, recorded at T0)
 
-Copy this block when digest #1 is pushed and announced
+Digest #1 was pushed and announced
 ([`announce/nostr-digest-001.md`](announce/nostr-digest-001.md)).
 Rules: record only observed values, at the moment of observation;
 unobserved = blank, never estimated or back-filled from memory.
@@ -52,17 +52,36 @@ receipts). Sales/order rows are not covered by the script.
 
 | Field | Value |
 |---|---|
-| Published at (JST / UTC) | |
-| Pushed commit (short hash) | |
+| Published at (JST / UTC) | 2026-12-16 12:37:32 JST / 2026-12-16T03:37:32Z |
+| Pushed commit (short hash) | 13ccccb (digest #1; a factual listing correction, 896c644, was pushed before the announcement) |
 | Digest URL | https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/digest/2026-12-16.md |
-| Announcement event id (hex) / note id | |
-| Nostr followers | |
-| GitHub watchers / stars | |
-| Zaps with `pq-weekly` memo (count / sats) | |
-| Replies to announcement note | |
-| Subnano `paid_count` | |
-| Soul.Markets orders (cumulative) | |
-| Speedbot orders (cumulative) | |
+| Announcement event id (hex) / note id | `d00ce9a7ca76d069996a75c37db4ece1f2f0bd389ac5f974f4e3e0a3929b0e18` |
+| Nostr followers | 2 observed (lower bound, partial relay coverage) |
+| GitHub watchers / stars | 0 / 0 |
+| Zaps with `pq-weekly` memo (count / sats) | 0 / 0 |
+| Replies to announcement note | unconfirmed (not measured at T0) |
+| Subnano `paid_count` | unconfirmed (not measured at T0) |
+| Soul.Markets orders (cumulative) | unconfirmed (not measured at T0) |
+| Speedbot orders (cumulative) | unconfirmed (not measured at T0) |
+
+### T0 measurement (2026-12-16 12:41 JST / 2026-12-16 03:41 UTC)
+
+Output of `scripts/measure-baseline.py --label T0`, run minutes after
+the announcement, pasted verbatim:
+
+| Field | Value | Source / limit |
+|---|---|---|
+| GitHub stars / watchers / forks / open issues | 0 / 0 / 0 / 0 | GitHub public API `GET /repos/ToshihiraMuse/bitcoin-pq-tracker` |
+| Remote last pushed | 2026-12-16T03:36:47Z | same API response |
+| Nostr own notes (kind 1, deduped) | 23 | REQ to relay.damus.io, nos.lol, purplepag.es, relay.primal.net; lower bound only, partial relay coverage |
+| Nostr followers observed (kind 3, unique pubkeys) | 2 | REQ to relay.damus.io, nos.lol, purplepag.es, relay.primal.net; lower bound only, partial relay coverage |
+| Nostr reactions observed (kind 7) | 6 | REQ to relay.damus.io, nos.lol, purplepag.es, relay.primal.net; lower bound only, partial relay coverage |
+| Nostr zap receipts observed (kind 9735) | 0 | REQ to relay.damus.io, nos.lol, purplepag.es, relay.primal.net; lower bound only, partial relay coverage |
+| Zaps mentioning `pq-weekly` | 0 / 0 sats | zap-receipt text search; REQ to relay.damus.io, nos.lol, purplepag.es, relay.primal.net; lower bound only, partial relay coverage |
+
+Sales/orders (Soul / Speedbot / Subnano) are not measured by this
+script and were not measured at T0; they stay unconfirmed above,
+never estimated. T+7d measurement is due 2026-12-23 12:37 JST ±12 h.
 
 ### T+7 days measurement
 
@@ -71,14 +90,14 @@ as T0; note the source next to any value whose source changed.
 
 | Field | T0 | T+7d | Δ |
 |---|---|---|---|
-| Measured at (JST / UTC) | — | | — |
-| Nostr followers | | | |
-| GitHub watchers / stars | | | |
-| Zaps with `pq-weekly` memo (count / sats) | | | |
-| Replies to announcement note | | | |
-| Subnano `paid_count` | | | |
-| Soul.Markets orders (cumulative) | | | |
-| Speedbot orders (cumulative) | | | |
+| Measured at (JST / UTC) | 2026-12-16 12:41 JST / 03:41 UTC | | — |
+| Nostr followers | 2 observed (lower bound) | | |
+| GitHub watchers / stars | 0 / 0 | | |
+| Zaps with `pq-weekly` memo (count / sats) | 0 / 0 | | |
+| Replies to announcement note | unconfirmed | | |
+| Subnano `paid_count` | unconfirmed | | |
+| Soul.Markets orders (cumulative) | unconfirmed | | |
+| Speedbot orders (cumulative) | unconfirmed | | |
 
 **Read-out (one line, honest incl. zero):**
 
