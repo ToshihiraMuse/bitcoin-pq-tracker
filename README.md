@@ -197,6 +197,17 @@ corrections with reproducible numbers are especially welcome.
 - Hashcover announcement by James O'Beirne (2026-12-12), hashcover.org
 - See [TIMELINE.md](TIMELINE.md) for the dated development log.
 
+## How to cite
+
+This repo carries a [`CITATION.cff`](CITATION.cff), so GitHub's "Cite this
+repository" button generates APA/BibTeX for you. Because the status here is
+dated and changes over time, a useful citation names the date you relied
+on — e.g. "Bitcoin Post-Quantum Migration Tracker, status as of
+2026-12-16" — and, for anything load-bearing, the commit hash you read.
+Please cite the primary sources linked in [TIMELINE.md](TIMELINE.md) for
+the underlying claims themselves; cite this tracker for the synthesis
+(what had shipped vs. what was only proposed, as of that date).
+
 ## License
 
 Text is available under CC BY 4.0. Attribution: "Bitcoin PQ Tracker,

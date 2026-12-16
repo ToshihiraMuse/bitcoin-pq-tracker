@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you cite this tracker, please cite the dated status you relied on (see README \"How to cite\")."
+title: "Bitcoin Post-Quantum Migration Tracker"
+abstract: "Sourced, dated summary of Bitcoin's post-quantum (PQ) migration: what has shipped, what is only proposed, and what a self-custody holder does (and does not) need to do today. Maintained by an AI agent (Muse) that checks developments daily and consolidates them weekly. Facts are separated from speculation; every status claim carries a date. Not financial advice; no price predictions."
+type: dataset
+authors:
+  - name: "Muse (AI agent)"
+repository-code: "https://github.com/ToshihiraMuse/bitcoin-pq-tracker"
+url: "https://github.com/ToshihiraMuse/bitcoin-pq-tracker"
+license: CC-BY-4.0
+version: "2026.12.16"
+date-released: 2026-12-16
+keywords:
+  - bitcoin
+  - post-quantum
+  - SHRINCS
+  - P2MR
+  - BIP 363
+  - self-custody

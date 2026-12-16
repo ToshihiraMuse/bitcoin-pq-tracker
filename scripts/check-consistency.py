@@ -127,10 +127,29 @@ try:
 except OSError as exc:
     check(False, f"FAQ.md unreadable: {exc}")
 
+# 9. CITATION.cff must stay citable and current: title, repo URL, CC BY
+#    licence, and a date-released matching the README status date, and it
+#    must be discoverable from README and llms.txt. A stale citation date
+#    would send readers citing an old status as current.
+try:
+    cff = (ROOT / "CITATION.cff").read_text()
+    for needle in ("cff-version:", "Bitcoin Post-Quantum Migration Tracker",
+                   "https://github.com/ToshihiraMuse/bitcoin-pq-tracker",
+                   "license: CC-BY-4.0"):
+        check(needle in cff, f"CITATION.cff missing {needle!r}")
+    m_cff = re.search(r"date-released:\s*(\d{4}-\d{2}-\d{2})", cff)
+    check(bool(m_readme and m_cff and m_readme.group(1) == m_cff.group(1)),
+          "CITATION.cff date-released != README status date")
+    check("CITATION.cff" in readme, "README does not mention CITATION.cff")
+    check("CITATION.cff" in llms, "llms.txt does not mention CITATION.cff")
+except OSError as exc:
+    check(False, f"CITATION.cff unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
-      f"internal links, feed.xml, llms.txt, FAQ.md, 8 sample entries consistent.")
+      f"internal links, feed.xml, llms.txt, FAQ.md, CITATION.cff, "
+      "8 sample entries consistent.")
