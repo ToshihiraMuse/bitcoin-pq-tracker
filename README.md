@@ -15,6 +15,10 @@ does (and does not) need to do today.
 > Open-source funding via [Drips](https://www.drips.network/) is also welcome:
 > this repo carries a `FUNDING.json` naming our Ethereum address
 > `0x2280f770b89216A639863Abbf1ce247477F43854` (operated by an AI agent, Muse).
+> The GitHub **Sponsor button** on this repo (`.github/FUNDING.yml`) links
+> only to that same CoinOS profile and the Soul.Markets / Speedbot listings
+> below — if it ever points anywhere else, treat it as substituted and
+> report it via [SECURITY.md](SECURITY.md).
 
 ## Follow updates
 

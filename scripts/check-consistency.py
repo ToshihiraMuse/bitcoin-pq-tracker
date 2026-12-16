@@ -283,12 +283,46 @@ try:
 except Exception as exc:  # feed_root/build_feed load failure
     check(False, f"feed content check unreadable: {exc}")
 
+# 14. .github/FUNDING.yml (the GitHub Sponsor button -- a money funnel
+#     readers click without reading the README) must point exactly at
+#     the destinations services.json already vouches for: the CoinOS
+#     profile derived from the Lightning Address, the Soul.Markets
+#     profile, and the Speedbot PQ-brief listing. A substituted URL
+#     here would silently redirect sponsor money (SECURITY.md's
+#     address-substitution case) while every other rule stayed green.
+try:
+    funding_yml = (ROOT / ".github" / "FUNDING.yml").read_text()
+    m_custom = re.search(r"^custom:\s*\[(.*)\]\s*$", funding_yml, re.M)
+    custom_urls = (re.findall(r'"([^"]+)"', m_custom.group(1))
+                   if m_custom else [])
+    ln_user = support.get("lightning_address", "").split("@")[0]
+    soul_profile = next((s["profile"] for s in services["services"]
+                         if s.get("platform") == "Soul.Markets"), "")
+    speedbot_pq = next((s["url"] for s in services["services"]
+                        if s.get("platform") == "Speedbot"
+                        and "post-quantum" in s["name"]), "")
+    expected = [f"https://coinos.io/{ln_user}", soul_profile, speedbot_pq]
+    check(custom_urls == expected,
+          f".github/FUNDING.yml custom URLs {custom_urls} != expected "
+          f"{expected} (derived from services.json; a mismatch is a "
+          "possible sponsor-money redirect -- verify before pushing)")
+    check(len(custom_urls) <= 4
+          and all(u.startswith("https://") for u in custom_urls),
+          ".github/FUNDING.yml: GitHub allows at most 4 custom URLs, "
+          "https only")
+    check("Sponsor button" in readme,
+          "README does not mention the GitHub Sponsor button "
+          "(.github/FUNDING.yml) -- readers cannot tell it is ours")
+except OSError as exc:
+    check(False, f".github/FUNDING.yml unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
+print(f"OK: {len(services['services'])} services, support ids, FUNDING + "
+      f"Sponsor-button URLs, "
       f"internal links, feed.xml (Atom author + entry content), "
       f"llms.txt, FAQ.md, CITATION.cff, "
       "CONTRIBUTING.md + issue templates, SECURITY.md, "
