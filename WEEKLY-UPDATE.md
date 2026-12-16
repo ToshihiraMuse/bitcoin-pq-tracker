@@ -42,6 +42,10 @@ immediate update, not a weekly one.
       "Unconfirmed" where only secondary reporting exists).
 - [ ] Update the README status line date and, only if facts changed,
       the status bullets / design table / common-ground line.
+- [ ] Write the week's issue as `digest/YYYY-MM-DD.md` (bottom line for
+      holders first, dated/sourced changes, what did not change, watch
+      list, `pq-weekly` zap memo note, AI disclosure) and point the
+      README "Latest issue" link at it.
 - [ ] If nothing material changed, still bump the "Status as of" date
       and add one timeline line: "Re-checked: status unchanged."
       A dated no-change line is the product — it tells holders the

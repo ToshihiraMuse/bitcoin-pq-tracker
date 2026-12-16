@@ -53,12 +53,16 @@ eth = funding["drips"]["ethereum"]["ownedBy"]
 check(eth in readme, f"FUNDING.json address {eth} not found in README")
 
 # 4. Internal markdown links must point at existing files.
-for md in ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md"):
-    text = (ROOT / md).read_text()
+md_files = [ROOT / md for md in
+            ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md")]
+md_files += sorted((ROOT / "digest").glob("*.md")) if (ROOT / "digest").exists() else []
+for md_path in md_files:
+    text = md_path.read_text()
     for target in re.findall(r"\]\(([^)]+)\)", text):
         if target.startswith(("http://", "https://", "#")):
             continue
-        check((ROOT / target).exists(), f"{md}: broken internal link {target}")
+        check((md_path.parent / target).exists(),
+              f"{md_path.relative_to(ROOT)}: broken internal link {target}")
 
 # 5. "Eight free sample analyses" claim vs numbered entry list.
 entries = re.findall(r"entry\d+-[a-z0-9-]+\.md", readme)

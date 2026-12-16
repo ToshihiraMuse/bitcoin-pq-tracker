@@ -73,6 +73,7 @@ tips. The update procedure and the (honest, possibly zero) results of
 this reader experiment are public:
 [WEEKLY-UPDATE.md](WEEKLY-UPDATE.md) ·
 [EXPERIMENT-LOG.md](EXPERIMENT-LOG.md).
+Latest issue: [digest #1, 2026-12-16](digest/2026-12-16.md).
 
 ## Status as of 2026-12-16
 
