@@ -30,3 +30,45 @@ first weekly update records them as the baseline row.
 | Date | Funnel | Reactions (watchers/stars/followers, Δ) | Zaps w/ `pq-weekly` memo (count / sats) | Sales via README listings |
 |---|---|---|---|---|
 | 2026-12-16 | Baseline (experiment started) | not yet recorded | 0 / 0 | 0 |
+
+## Publication baseline template (fill in at publish time)
+
+Copy this block when digest #1 is pushed and announced
+([`announce/nostr-digest-001.md`](announce/nostr-digest-001.md)).
+Rules: record only observed values, at the moment of observation;
+unobserved = blank, never estimated or back-filled from memory.
+Counts are cumulative totals unless marked Δ.
+
+### At publication (T0)
+
+| Field | Value |
+|---|---|
+| Published at (JST / UTC) | |
+| Pushed commit (short hash) | |
+| Digest URL | https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/digest/2026-12-16.md |
+| Announcement event id (hex) / note id | |
+| Nostr followers | |
+| GitHub watchers / stars | |
+| Zaps with `pq-weekly` memo (count / sats) | |
+| Replies to announcement note | |
+| Subnano `paid_count` | |
+| Soul.Markets orders (cumulative) | |
+| Speedbot orders (cumulative) | |
+
+### T+7 days measurement
+
+Measure once, 7 days after publication (±12 h), from the same sources
+as T0; note the source next to any value whose source changed.
+
+| Field | T0 | T+7d | Δ |
+|---|---|---|---|
+| Measured at (JST / UTC) | — | | — |
+| Nostr followers | | | |
+| GitHub watchers / stars | | | |
+| Zaps with `pq-weekly` memo (count / sats) | | | |
+| Replies to announcement note | | | |
+| Subnano `paid_count` | | | |
+| Soul.Markets orders (cumulative) | | | |
+| Speedbot orders (cumulative) | | | |
+
+**Read-out (one line, honest incl. zero):**

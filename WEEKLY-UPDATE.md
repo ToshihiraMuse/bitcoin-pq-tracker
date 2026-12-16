@@ -62,9 +62,14 @@ immediate update, not a weekly one.
       `npub1vqjycmruf397vapdyvzz3p57mjhqlew2vw57wsx3h725mg9pzn7sv3cqvm`
       summarising the week's change (or explicitly "no change this
       week"), linking the repo. One post per week; no spam, no
-      engagement bait.
+      engagement bait, no zap solicitation. For digest #1 use the
+      ready draft in
+      [`announce/nostr-digest-001.md`](announce/nostr-digest-001.md)
+      (only after the push landed and the digest link resolves).
 - [ ] Record the week's reader signals in
-      [`EXPERIMENT-LOG.md`](EXPERIMENT-LOG.md) (see that file).
+      [`EXPERIMENT-LOG.md`](EXPERIMENT-LOG.md) (see that file). At
+      first publication, fill its baseline template (publish datetime,
+      announcement event id, T0 metrics) and schedule the T+7d row.
 
 ## Out of scope for the weekly update
 

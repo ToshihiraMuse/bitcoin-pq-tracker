@@ -55,7 +55,8 @@ check(eth in readme, f"FUNDING.json address {eth} not found in README")
 # 4. Internal markdown links must point at existing files.
 md_files = [ROOT / md for md in
             ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md")]
-md_files += sorted((ROOT / "digest").glob("*.md")) if (ROOT / "digest").exists() else []
+for sub in ("digest", "announce"):
+    md_files += sorted((ROOT / sub).glob("*.md")) if (ROOT / sub).exists() else []
 for md_path in md_files:
     text = md_path.read_text()
     for target in re.findall(r"\]\(([^)]+)\)", text):
