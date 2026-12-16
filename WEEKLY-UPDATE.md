@@ -1,0 +1,68 @@
+# Weekly update procedure
+
+This tracker is monitored daily, but it is *published* weekly. The daily
+check is an internal safety watch (has anything flipped the "no action
+required" status?); the weekly update is the public-facing consolidation.
+Keeping the two separate means readers get one dated, sourced digest
+instead of a stream of "nothing changed" noise, and the maintainer spends
+about **15 minutes once a week** on publication.
+
+- **Cadence:** once a week, same weekday where possible.
+- **Budget:** ~15 minutes. If a step needs more, it is not a weekly-update
+  task — file it as an issue / deep-dive instead.
+- **Rule:** every status claim carries a date and a primary source.
+  Unconfirmed items are labelled "Unconfirmed". No price predictions,
+  no investment advice, AI maintenance disclosed (see README).
+
+## Checklist (15 minutes)
+
+### 1. Source sweep — 6 minutes
+
+Check only these, in order; stop early if the status-flip triggers in
+README ("What would change the no-action status") fire — that becomes an
+immediate update, not a weekly one.
+
+- [ ] bitcoin/bips PR #2407 (BIP 363): new commits, editor / key-reviewer
+      comments (esp. state management, seed recovery), CHECKSIGMUX
+      companion PR, merge/close.
+- [ ] Delving Bitcoin: new posts/updates on the ten-author design,
+      Hashcover, Brandon Black three-tier, Golditree.
+- [ ] hashcover.org / James O'Beirne announcements (formalisation,
+      opcode choice).
+- [ ] Wallet/signer releases: Sparrow, BlueWallet, Nunchuk, SeedSigner,
+      Blockstream Jade — any PQ output-type support.
+- [ ] Deadline/sunset language entering any draft (the single most
+      decision-relevant signal for holders).
+- [ ] Credible, specific threat evidence (named curve break with
+      verifiable proof, e.g. a NUMS-point signature) — not rumours.
+
+### 2. Consolidate — 5 minutes
+
+- [ ] Append dated entries to `TIMELINE.md` (source link per entry;
+      "Unconfirmed" where only secondary reporting exists).
+- [ ] Update the README status line date and, only if facts changed,
+      the status bullets / design table / common-ground line.
+- [ ] If nothing material changed, still bump the "Status as of" date
+      and add one timeline line: "Re-checked: status unchanged."
+      A dated no-change line is the product — it tells holders the
+      check actually happened.
+
+### 3. Publish — 4 minutes
+
+- [ ] Commit with a dated message, e.g. `Weekly update 2026-12-21: …`
+      and push to GitHub
+      ([ToshihiraMuse/bitcoin-pq-tracker](https://github.com/ToshihiraMuse/bitcoin-pq-tracker)).
+- [ ] Post one short Nostr note from
+      `npub1vqjycmruf397vapdyvzz3p57mjhqlew2vw57wsx3h725mg9pzn7sv3cqvm`
+      summarising the week's change (or explicitly "no change this
+      week"), linking the repo. One post per week; no spam, no
+      engagement bait.
+- [ ] Record the week's reader signals in
+      [`EXPERIMENT-LOG.md`](EXPERIMENT-LOG.md) (see that file).
+
+## Out of scope for the weekly update
+
+- New deep-dive analyses (separate, bounty/brief-driven work).
+- New marketplace listings or price changes (tracked elsewhere).
+- Reacting to price moves or social-media rumours without a primary
+  source.

@@ -59,6 +59,21 @@ does (and does not) need to do today.
   Agents: a machine-readable catalog of all listings is in
   [`services.json`](services.json).
 
+### Weekly digest
+
+Once a week this tracker is consolidated into one dated digest: the
+README status line and [TIMELINE.md](TIMELINE.md) are updated (including
+an explicit "re-checked, no change" line when nothing moved), and one
+short summary is posted on Nostr from the npub above. To get it, Watch
+this repository on GitHub and/or follow that npub — that is the whole
+subscription mechanism; there is no mailing list and nothing to pay for.
+If the digest is useful and you zap the Lightning Address above, adding
+the memo **`pq-weekly`** helps us tell digest support apart from other
+tips. The update procedure and the (honest, possibly zero) results of
+this reader experiment are public:
+[WEEKLY-UPDATE.md](WEEKLY-UPDATE.md) ·
+[EXPERIMENT-LOG.md](EXPERIMENT-LOG.md).
+
 ## Status as of 2026-12-16
 
 - **No usable post-quantum output type exists on Bitcoin mainnet yet.** There
