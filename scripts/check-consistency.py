@@ -54,7 +54,8 @@ check(eth in readme, f"FUNDING.json address {eth} not found in README")
 
 # 4. Internal markdown links must point at existing files.
 md_files = [ROOT / md for md in
-            ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md")]
+            ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md",
+             "FAQ.md")]
 for sub in ("digest", "announce"):
     md_files += sorted((ROOT / sub).glob("*.md")) if (ROOT / sub).exists() else []
 for md_path in md_files:
@@ -108,10 +109,28 @@ try:
 except OSError as exc:
     check(False, f"llms.txt unreadable: {exc}")
 
+# 8. FAQ.md must not go stale or drift from the README status: same
+#    status date, linked from README and llms.txt, and still carrying the
+#    no-action answer, the seed-scam warning, and the core glossary terms.
+try:
+    faq = (ROOT / "FAQ.md").read_text()
+    m_faq = re.search(r"Status as of (\d{4}-\d{2}-\d{2})", faq)
+    check(bool(m_readme and m_faq and m_readme.group(1) == m_faq.group(1)),
+          "FAQ.md status date != README status date")
+    check("FAQ.md" in readme, "README does not link FAQ.md")
+    check("FAQ.md" in llms, "llms.txt does not link FAQ.md")
+    for needle in ("no self-custody action is currently required",
+                   "No legitimate migration will ever ask for your seed",
+                   "secp256k1", "P2MR", "SHRINCS", "Tripwire", "NUMS",
+                   "BIP 363"):
+        check(needle in faq, f"FAQ.md missing {needle!r}")
+except OSError as exc:
+    check(False, f"FAQ.md unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
-      f"internal links, feed.xml, llms.txt, 8 sample entries consistent.")
+      f"internal links, feed.xml, llms.txt, FAQ.md, 8 sample entries consistent.")

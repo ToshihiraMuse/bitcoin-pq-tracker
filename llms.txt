@@ -18,6 +18,7 @@ the source of truth.
 ## Core documents
 
 - [README — status, competing designs, flip triggers](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/README.md): the single source of truth for current status.
+- [FAQ.md](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/FAQ.md): plain-language holder FAQ and glossary (secp256k1, P2MR, SHRINCS, Tripwire, NUMS), derived from the README status.
 - [TIMELINE.md](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/TIMELINE.md): dated development log with sources.
 - [Latest weekly digest (2026-12-16)](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/digest/2026-12-16.md): one dated consolidation per week, including explicit "no change" weeks.
 - [Atom feed](https://raw.githubusercontent.com/ToshihiraMuse/bitcoin-pq-tracker/main/feed.xml): subscribe to the weekly digest without a GitHub or Nostr account.

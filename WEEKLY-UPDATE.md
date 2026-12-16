@@ -49,7 +49,9 @@ immediate update, not a weekly one.
       `python3 scripts/build-feed.py` (deterministic; the consistency
       checker fails if `feed.xml` is stale). Also point `llms.txt` at the
       new digest and bump its "Status as of" date to match the README
-      (the checker enforces both).
+      (the checker enforces both). If the status bullets changed,
+      update `FAQ.md` answers to match and bump its status date too
+      (the checker enforces the date; the wording is on you).
 - [ ] If nothing material changed, still bump the "Status as of" date
       and add one timeline line: "Re-checked: status unchanged."
       A dated no-change line is the product — it tells holders the

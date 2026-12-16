@@ -94,6 +94,8 @@ raw URL:
   public keys), keep backups tested, and beware "PQ migration" scams asking
   for seed phrases. No legitimate migration will ever ask for your seed.
 
+New to the topic? [FAQ.md](FAQ.md) answers the holder questions ("do I move coins now?", "is this migration offer a scam?") in plain language and defines the terms below (P2MR, SHRINCS, Tripwire, NUMS). It is derived from the dated status above — this README remains the source of truth.
+
 ## The competing designs
 
 | | Ten-author design (2026-12-07, updated 12-09) | Hashcover (2026-12-12) | Brandon Black three-tier | Golditree (2026-12-14) |
