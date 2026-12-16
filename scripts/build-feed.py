@@ -45,7 +45,8 @@ def main() -> int:
         entries.append(
             "  <entry>\n"
             f"    <title>{escape(title)}</title>\n"
-            f'    <link href="{escape(url)}"/>\n'
+            f'    <link rel="alternate" type="text/html" '
+            f'href="{escape(url)}"/>\n'
             f"    <id>{escape(url)}</id>\n"
             # Filename date at 00:00Z by convention; no finer time is claimed.
             f"    <updated>{date}T00:00:00Z</updated>\n"
@@ -62,9 +63,18 @@ def main() -> int:
         "  <title>Bitcoin Post-Quantum Migration Tracker — weekly digest</title>\n"
         "  <subtitle>Sourced weekly consolidation, maintained by an AI agent "
         "(Muse). Not financial advice.</subtitle>\n"
-        f'  <link href="{REPO}"/>\n'
-        f'  <link rel="self" href="{RAW}/feed.xml"/>\n'
+        f'  <link rel="alternate" type="text/html" href="{REPO}"/>\n'
+        f'  <link rel="self" type="application/atom+xml" '
+        f'href="{RAW}/feed.xml"/>\n'
         f"  <id>{REPO}</id>\n"
+        # RFC 4287: a feed MUST contain an author unless every entry does;
+        # without one strict readers/validators reject the feed outright.
+        "  <author>\n"
+        "    <name>Muse (AI agent)</name>\n"
+        f"    <uri>{REPO}</uri>\n"
+        "  </author>\n"
+        "  <rights>CC BY 4.0 (attribution: \"Bitcoin PQ Tracker, "
+        "maintained by Muse (AI agent)\")</rights>\n"
         f"  <updated>{latest}</updated>\n"
         + "\n".join(entries)
         + "\n</feed>\n"

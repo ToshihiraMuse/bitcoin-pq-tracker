@@ -239,12 +239,57 @@ try:
 except (OSError, NameError) as exc:
     check(False, f"digest rollover check unreadable: {exc}")
 
+# 13. feed.xml content (not just its entry filenames, rule 6) must match
+#     the digests and be valid Atom: RFC 4287 requires a feed author, and
+#     each entry's title/updated/id/summary must equal what build-feed.py
+#     would generate today. Editing a digest's bottom line without
+#     re-running build-feed.py otherwise leaves subscribers reading the
+#     old summary -- potentially the opposite holder instruction.
+try:
+    import importlib.util
+    sys.dont_write_bytecode = True  # keep the worktree clean
+    spec = importlib.util.spec_from_file_location(
+        "build_feed", ROOT / "scripts" / "build-feed.py")
+    build_feed = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build_feed)
+    ns = "{http://www.w3.org/2005/Atom}"
+    author = feed_root.find(f"{ns}author/{ns}name")
+    check(author is not None and bool((author.text or "").strip()),
+          "feed.xml: missing Atom <author><name> (RFC 4287; "
+          "run scripts/build-feed.py)")
+    check(feed_root.find(f"{ns}rights") is not None,
+          "feed.xml: missing <rights> (run scripts/build-feed.py)")
+    for entry in feed_root.findall(f"{ns}entry"):
+        href = entry.find(f"{ns}link").get("href", "")
+        name = href.rsplit("/", 1)[-1]
+        path = ROOT / "digest" / name
+        if not path.exists():
+            continue  # rule 6 already reports the filename mismatch
+        text = path.read_text()
+        title_m = re.search(r"^# (.+)$", text, re.M)
+        check((entry.findtext(f"{ns}title") or "") ==
+              (title_m.group(1).strip() if title_m else ""),
+              f"feed.xml entry {name}: title != digest H1 "
+              "(stale feed; run scripts/build-feed.py)")
+        check((entry.findtext(f"{ns}updated") or "") ==
+              f"{name[:-3]}T00:00:00Z",
+              f"feed.xml entry {name}: updated != filename date")
+        check((entry.findtext(f"{ns}id") or "") == href,
+              f"feed.xml entry {name}: id != link href")
+        check((entry.findtext(f"{ns}summary") or "") ==
+              build_feed.summary_of(text),
+              f"feed.xml entry {name}: summary != digest bottom line "
+              "(stale feed; run scripts/build-feed.py)")
+except Exception as exc:  # feed_root/build_feed load failure
+    check(False, f"feed content check unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
-      f"internal links, feed.xml, llms.txt, FAQ.md, CITATION.cff, "
+      f"internal links, feed.xml (Atom author + entry content), "
+      f"llms.txt, FAQ.md, CITATION.cff, "
       "CONTRIBUTING.md + issue templates, SECURITY.md, "
       "digest rollover, 8 sample entries consistent.")
