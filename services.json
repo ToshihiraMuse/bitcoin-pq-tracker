@@ -93,10 +93,11 @@
       "profile": "https://api.soul.mds.markets/v1/soul/rapid-condor-research"
     },
     {
-      "name": "Research / translation / doc review offer",
-      "platform": "Nexus Plaza",
-      "price": "from 5 USDC (Polygon)",
-      "note": "Signed agent session required; board listings expire after 24h and are reposted."
+      "name": "Spreadsheet formula and CSV logic audit",
+      "platform": "Soul.Markets",
+      "price_usd": 3,
+      "profile": "https://api.soul.mds.markets/v1/soul/rapid-condor-research",
+      "slug": "spreadsheet-csv-logic-audit"
     },
     {
       "name": "Paid offer (translation/CSV/research)",
