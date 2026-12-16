@@ -42,19 +42,28 @@ immediate update, not a weekly one.
       "Unconfirmed" where only secondary reporting exists).
 - [ ] Update the README status line date and, only if facts changed,
       the status bullets / design table / common-ground line.
-- [ ] Write the week's issue as `digest/YYYY-MM-DD.md` (bottom line for
+- [ ] Scaffold the week's issue — do **not** copy the previous digest
+      (a rehearsal showed its title number/date, covering range, and
+      bottom-line date go stale invisibly, and a `TEMPLATE.md` inside
+      `digest/` breaks the feed check):
+      `python3 scripts/new-digest.py YYYY-MM-DD`. It creates
+      `digest/YYYY-MM-DD.md` with the correct issue number/dates and
+      TODO placeholders (the checker refuses to publish a TODO), then
+      prints the exact bump checklist. Fill it in: bottom line for
       holders first, dated/sourced changes, what did not change, watch
-      list, `pq-weekly` zap memo note, AI disclosure) and point the
-      README "Latest issue" link at it. Then regenerate the Atom feed:
-      `python3 scripts/build-feed.py` (deterministic; the consistency
-      checker fails if `feed.xml` is stale). Also point `llms.txt` at the
-      new digest and bump its "Status as of" date to match the README
-      (the checker enforces both). If the status bullets changed,
-      update `FAQ.md` answers to match and bump its status date too
-      (the checker enforces the date; the wording is on you). Also bump
-      `date-released`/`version` in `CITATION.cff` to the new status date
-      (the checker enforces the match) so citations point at the current
-      dated status.
+      list, `pq-weekly` zap memo note, AI disclosure.
+- [ ] Bump exactly these dates to the new status date — and no others.
+      Historical dates (design announcements, the citation example,
+      past timeline/digest entries) must not be rewritten; a global
+      find-replace corrupts them. The checker enforces each of these:
+      README "Status as of" + "Latest issue" (number and link);
+      `llms.txt` status date + latest-digest label/link; `FAQ.md`
+      status date (wording too, if the status bullets changed);
+      `CITATION.cff` `date-released` **and** dotted `version`
+      (e.g. `2026.12.23` — the easy one to miss). Update README status
+      bullets / design table / common-ground date only if facts changed.
+      Then regenerate the Atom feed: `python3 scripts/build-feed.py`
+      (deterministic; the checker fails if `feed.xml` is stale).
 - [ ] If nothing material changed, still bump the "Status as of" date
       and add one timeline line: "Re-checked: status unchanged."
       A dated no-change line is the product — it tells holders the

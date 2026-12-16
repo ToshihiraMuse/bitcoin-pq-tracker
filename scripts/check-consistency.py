@@ -197,6 +197,48 @@ try:
 except OSError as exc:
     check(False, f"SECURITY.md unreadable: {exc}")
 
+# 12. Weekly-digest rollover must not go stale (found by rehearsing
+#     WEEKLY-UPDATE.md: copying the previous digest left the title
+#     issue/date and bottom-line date stale while this checker passed,
+#     and a TEMPLATE.md inside digest/ broke rule 6 opaquely). Guard:
+#     digest/ holds only YYYY-MM-DD.md, no TODO survives into a digest,
+#     the newest digest's title number/date and bottom-line date match
+#     its filename, README "Latest issue" and the llms.txt label point
+#     at it, and CITATION.cff version is the dotted status date.
+try:
+    all_digest = sorted(p.name for p in (ROOT / "digest").glob("*.md"))
+    for name in all_digest:
+        check(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", name)),
+              f"digest/{name}: only YYYY-MM-DD.md belongs in digest/ "
+              "(use scripts/new-digest.py; templates break the feed)")
+    dated = [n for n in all_digest
+             if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", n)]
+    for name in dated:
+        check("TODO" not in (ROOT / "digest" / name).read_text(),
+              f"digest/{name}: TODO placeholder left in a published digest")
+    if dated:
+        latest_name, latest_date = dated[-1], dated[-1][:-3]
+        latest_text = (ROOT / "digest" / latest_name).read_text()
+        check(latest_text.startswith(
+                  f"# Bitcoin post-quantum weekly digest #{len(dated)} "
+                  f"— {latest_date}"),
+              f"digest/{latest_name}: title must be 'digest "
+              f"#{len(dated)} — {latest_date}' (stale copy of a prior issue?)")
+        check(f"## Bottom line for holders (as of {latest_date})"
+              in latest_text,
+              f"digest/{latest_name}: bottom-line date != {latest_date}")
+        check(f"Latest issue: [digest #{len(dated)}, {latest_date}]"
+              f"(digest/{latest_name})" in readme,
+              f"README Latest issue does not point at digest #{len(dated)}"
+              f" ({latest_name})")
+        check(f"Latest weekly digest ({latest_date})" in llms,
+              f"llms.txt latest-digest label date != {latest_date}")
+    if m_readme:
+        check(f'version: "{m_readme.group(1).replace("-", ".")}"' in cff,
+              "CITATION.cff version != dotted README status date")
+except (OSError, NameError) as exc:
+    check(False, f"digest rollover check unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
@@ -205,4 +247,4 @@ if errors:
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
       f"internal links, feed.xml, llms.txt, FAQ.md, CITATION.cff, "
       "CONTRIBUTING.md + issue templates, SECURITY.md, "
-      "8 sample entries consistent.")
+      "digest rollover, 8 sample entries consistent.")
