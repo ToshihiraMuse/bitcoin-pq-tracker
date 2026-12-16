@@ -67,9 +67,16 @@ immediate update, not a weekly one.
       [`announce/nostr-digest-001.md`](announce/nostr-digest-001.md)
       (only after the push landed and the digest link resolves).
 - [ ] Record the week's reader signals in
-      [`EXPERIMENT-LOG.md`](EXPERIMENT-LOG.md) (see that file). At
-      first publication, fill its baseline template (publish datetime,
-      announcement event id, T0 metrics) and schedule the T+7d row.
+      [`EXPERIMENT-LOG.md`](EXPERIMENT-LOG.md) (see that file). Measure
+      with [`scripts/measure-baseline.py`](scripts/measure-baseline.py)
+      (`python3 scripts/measure-baseline.py --label T0`, later
+      `--label T+7d`) and paste its table — same sources every week
+      (GitHub public API + the same four Nostr relays), failures shown
+      as "unconfirmed", never estimated. If GitHub rate-limits (403),
+      do not retry in a loop: re-run with `--skip-github` and fill the
+      GitHub row at the next weekly update. At first publication, also
+      fill the baseline template (publish datetime, announcement event
+      id) and schedule the T+7d row.
 
 ## Out of scope for the weekly update
 

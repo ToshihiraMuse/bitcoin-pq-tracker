@@ -39,6 +39,15 @@ Rules: record only observed values, at the moment of observation;
 unobserved = blank, never estimated or back-filled from memory.
 Counts are cumulative totals unless marked Δ.
 
+Measure the GitHub/Nostr rows with
+[`scripts/measure-baseline.py`](scripts/measure-baseline.py)
+(`--label T0` at publication, `--label T+7d` a week later; stdlib
+only, read-only, npub taken from `services.json`) and paste its
+table, so every row uses identical sources and limits. Verified
+2026-12-16: it reproduced the manual pre-publication Nostr counts
+below exactly (22 notes / 2 followers / 6 reactions / 0 zap
+receipts). Sales/order rows are not covered by the script.
+
 ### At publication (T0)
 
 | Field | Value |
