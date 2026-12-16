@@ -316,6 +316,37 @@ try:
 except OSError as exc:
     check(False, f".github/FUNDING.yml unreadable: {exc}")
 
+# 15. TIMELINE.md is the dated log readers cite, but no rule guarded it:
+#     a weekly bump could advance the README "Status as of" date while
+#     the timeline's newest entry stayed a week behind (or an entry was
+#     appended out of order), and every other rule stayed green -- the
+#     tracker would claim a fresh check its own log does not show.
+#     Guard: entry dates (incl. ranges like 2026-12-13/14, keyed by
+#     their end date) are non-decreasing, none is after the status
+#     date, and the newest entry is dated exactly the status date
+#     (WEEKLY-UPDATE.md already requires a dated line every week,
+#     including explicit no-change weeks).
+try:
+    timeline = (ROOT / "TIMELINE.md").read_text()
+    entry_dates = []
+    for ymd, end_day in re.findall(
+            r"^- \*\*(\d{4}-\d{2}-\d{2})(?:/(\d{2}))?\*\*",
+            timeline, re.M):
+        entry_dates.append(ymd[:8] + end_day if end_day else ymd)
+    check(bool(entry_dates), "TIMELINE.md: no dated entries found")
+    check(entry_dates == sorted(entry_dates),
+          f"TIMELINE.md entries out of chronological order: {entry_dates}")
+    if entry_dates and m_readme:
+        check(entry_dates[-1] == m_readme.group(1),
+              f"TIMELINE.md newest entry {entry_dates[-1]} != README "
+              f"status date {m_readme.group(1)} (add this week's dated "
+              "line -- an explicit no-change line counts -- or the "
+              "status date claims a check the log does not show)")
+    check("TIMELINE.md" in readme, "README does not link TIMELINE.md")
+    check("TIMELINE.md" in llms, "llms.txt does not link TIMELINE.md")
+except OSError as exc:
+    check(False, f"TIMELINE.md unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
@@ -326,4 +357,5 @@ print(f"OK: {len(services['services'])} services, support ids, FUNDING + "
       f"internal links, feed.xml (Atom author + entry content), "
       f"llms.txt, FAQ.md, CITATION.cff, "
       "CONTRIBUTING.md + issue templates, SECURITY.md, "
-      "digest rollover, 8 sample entries consistent.")
+      "digest rollover, TIMELINE.md freshness/order, "
+      "8 sample entries consistent.")

@@ -57,6 +57,8 @@ immediate update, not a weekly one.
       past timeline/digest entries) must not be rewritten; a global
       find-replace corrupts them. The checker enforces each of these:
       README "Status as of" + "Latest issue" (number and link);
+      `TIMELINE.md` newest entry dated the status date (the dated
+      no-change line below counts; entries must stay chronological);
       `llms.txt` status date + latest-digest label/link; `FAQ.md`
       status date (wording too, if the status bullets changed);
       `CITATION.cff` `date-released` **and** dotted `version`
