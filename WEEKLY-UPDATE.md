@@ -62,7 +62,9 @@ immediate update, not a weekly one.
       `llms.txt` status date + latest-digest label/link; `FAQ.md`
       status date (wording too, if the status bullets changed);
       `CITATION.cff` `date-released` **and** dotted `version`
-      (e.g. `2026.12.23` — the easy one to miss). Update README status
+      (e.g. `2026.12.23` — the easy one to miss); `services.json`
+      `updated` (agents read it as catalog freshness, and its
+      name↔price pairing must match the README list). Update README status
       bullets / design table / common-ground date only if facts changed.
       Then regenerate the Atom feed: `python3 scripts/build-feed.py`
       (deterministic; the checker fails if `feed.xml` is stale).

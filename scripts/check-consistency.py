@@ -347,6 +347,44 @@ try:
 except OSError as exc:
     check(False, f"TIMELINE.md unreadable: {exc}")
 
+# 16. services.json is the machine-readable catalog agents buy from, but
+#     rule 1 only checked each price token exists *somewhere* in README:
+#     swapping two Soul.Markets prices (brief $2 <-> fact check $1) or
+#     leaving "updated" a week stale passed every rule, so the catalog
+#     could contradict the README price list it claims to mirror.
+#     Guard: "updated" equals the README status date, the free-resource
+#     URL is the repo README links, (platform, name) pairs are unique,
+#     and every price_usd service appears in README as "name ($price)"
+#     paired (normalising case, dashes, and "and" vs "/").
+def _norm(text):
+    text = text.lower().replace("–", "-").replace("-", " ")
+    return re.sub(r"\s+", " ", text.replace(" and ", "/")).strip()
+
+
+try:
+    check(bool(m_readme) and services.get("updated") == m_readme.group(1),
+          f"services.json updated={services.get('updated')!r} != README "
+          f"status date {m_readme.group(1) if m_readme else '?'} "
+          "(bump it with the weekly dates; agents read it as freshness)")
+    free_url = services.get("free_resource", {}).get("url", "")
+    check(bool(free_url) and free_url in readme,
+          f"services.json free_resource.url {free_url!r} not in README")
+    pairs = [(s.get("platform"), s.get("name"))
+             for s in services["services"]]
+    check(len(pairs) == len(set(pairs)),
+          f"services.json duplicate (platform, name) pairs: {pairs}")
+    norm_readme = _norm(readme)
+    for svc in services["services"]:
+        if "price_usd" in svc:
+            price = svc["price_usd"]
+            token = f"${price:g}" if float(price).is_integer() \
+                else f"${price:.2f}"
+            check(f"{_norm(svc['name'])} ({token})" in norm_readme,
+                  f"README does not pair {svc['name']!r} with {token} "
+                  f"({svc.get('platform')}); price swapped or renamed?")
+except (KeyError, NameError) as exc:
+    check(False, f"services.json catalog check unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
@@ -358,4 +396,5 @@ print(f"OK: {len(services['services'])} services, support ids, FUNDING + "
       f"llms.txt, FAQ.md, CITATION.cff, "
       "CONTRIBUTING.md + issue templates, SECURITY.md, "
       "digest rollover, TIMELINE.md freshness/order, "
+      "services.json catalog pairing/freshness, "
       "8 sample entries consistent.")
