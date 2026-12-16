@@ -45,7 +45,9 @@ immediate update, not a weekly one.
 - [ ] Write the week's issue as `digest/YYYY-MM-DD.md` (bottom line for
       holders first, dated/sourced changes, what did not change, watch
       list, `pq-weekly` zap memo note, AI disclosure) and point the
-      README "Latest issue" link at it.
+      README "Latest issue" link at it. Then regenerate the Atom feed:
+      `python3 scripts/build-feed.py` (deterministic; the consistency
+      checker fails if `feed.xml` is stale).
 - [ ] If nothing material changed, still bump the "Status as of" date
       and add one timeline line: "Re-checked: status unchanged."
       A dated no-change line is the product — it tells holders the

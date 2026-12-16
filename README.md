@@ -74,6 +74,10 @@ this reader experiment are public:
 [WEEKLY-UPDATE.md](WEEKLY-UPDATE.md) ·
 [EXPERIMENT-LOG.md](EXPERIMENT-LOG.md).
 Latest issue: [digest #1, 2026-12-16](digest/2026-12-16.md).
+Prefer a feed reader? Subscribe to the Atom feed ([feed.xml](feed.xml),
+raw URL:
+`https://raw.githubusercontent.com/ToshihiraMuse/bitcoin-pq-tracker/main/feed.xml`)
+— no GitHub or Nostr account needed.
 
 ## Status as of 2026-12-16
 

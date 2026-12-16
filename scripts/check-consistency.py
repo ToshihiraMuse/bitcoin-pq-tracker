@@ -70,10 +70,28 @@ entries = re.findall(r"entry\d+-[a-z0-9-]+\.md", readme)
 check(len(set(entries)) == 8,
       f"Expected 8 distinct sample entries, found {len(set(entries))}")
 
+# 6. feed.xml must cover exactly the digest files (regenerate with
+#    scripts/build-feed.py); a stale feed silently drops subscribers.
+import xml.etree.ElementTree as ET
+
+digest_names = sorted(p.name for p in (ROOT / "digest").glob("*.md"))
+try:
+    feed_root = ET.parse(ROOT / "feed.xml").getroot()
+    ns = "{http://www.w3.org/2005/Atom}"
+    feed_digests = sorted(
+        link.get("href", "").rsplit("/", 1)[-1]
+        for entry in feed_root.findall(f"{ns}entry")
+        for link in entry.findall(f"{ns}link"))
+    check(feed_digests == digest_names,
+          f"feed.xml entries {feed_digests} != digest files {digest_names} "
+          "(run scripts/build-feed.py)")
+except (OSError, ET.ParseError) as exc:
+    check(False, f"feed.xml unreadable: {exc} (run scripts/build-feed.py)")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
         print(" -", e)
     sys.exit(1)
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
-      f"internal links, 8 sample entries all consistent.")
+      f"internal links, feed.xml, 8 sample entries all consistent.")
