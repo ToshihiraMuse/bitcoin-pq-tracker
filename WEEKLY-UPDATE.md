@@ -56,7 +56,9 @@ immediate update, not a weekly one.
       Historical dates (design announcements, the citation example,
       past timeline/digest entries) must not be rewritten; a global
       find-replace corrupts them. The checker enforces each of these:
-      README "Status as of" + "Latest issue" (number and link);
+      README "Bottom line" date (first screen; keep its wording in sync
+      with the status bullets) + "Status as of" + "Latest issue"
+      (number and link -- also update the bottom-line digest link);
       `TIMELINE.md` newest entry dated the status date (the dated
       no-change line below counts; entries must stay chronological);
       `llms.txt` status date + latest-digest label/link; `FAQ.md`

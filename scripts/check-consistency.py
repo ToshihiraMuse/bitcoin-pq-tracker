@@ -385,6 +385,41 @@ try:
 except (KeyError, NameError) as exc:
     check(False, f"services.json catalog check unreadable: {exc}")
 
+# 17. First-screen bottom line + in-page navigation (reader landing):
+#     the dated "Bottom line" box sits before "Follow updates"/paid
+#     briefs so a first-time reader sees the holder answer and the free
+#     subscribe path before any monetisation. It duplicates the status
+#     claim, so its date must equal the status date and its
+#     no-action wording must agree with the status section; every
+#     ](#anchor) link must resolve to an <a id> or a heading slug
+#     (rule 4 skips anchors, so a renamed heading would silently break
+#     the contents line and the shareable #status deep link).
+try:
+    m_bottom = re.search(r"\*\*Bottom line \((\d{4}-\d{2}-\d{2})\):([^*]*)\*\*",
+                         readme)
+    check(bool(m_bottom), "README first-screen Bottom line box missing")
+    if m_bottom and m_readme:
+        check(m_bottom.group(1) == m_readme.group(1),
+              f"Bottom line date {m_bottom.group(1)} != status date "
+              f"{m_readme.group(1)} (bump both weekly)")
+        check(m_bottom.start() < readme.index("## Follow updates"),
+              "Bottom line box must precede Follow updates/paid briefs")
+        phrase = "no self-custody action is currently required"
+        status_section = readme[m_readme.start():]
+        _flat = lambda s: re.sub(r"\s+", " ", s.replace(">", " ")).lower()
+        check((phrase in _flat(m_bottom.group(2)))
+              == (phrase in _flat(status_section)),
+              "Bottom line no-action wording disagrees with status section")
+    anchors = set(re.findall(r'<a id="([^"]+)"></a>', readme))
+    for heading in re.findall(r"^#{1,6} (.+)$", readme, re.M):
+        slug = re.sub(r"[^a-z0-9 _-]", "", heading.lower()).replace(" ", "-")
+        anchors.add(slug)
+    for target in re.findall(r"\]\(#([^)]+)\)", readme):
+        check(target in anchors, f"README broken in-page anchor #{target}")
+    check("status" in anchors, 'shareable <a id="status"> anchor missing')
+except (NameError, ValueError) as exc:
+    check(False, f"bottom-line/anchor check unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
@@ -397,4 +432,5 @@ print(f"OK: {len(services['services'])} services, support ids, FUNDING + "
       "CONTRIBUTING.md + issue templates, SECURITY.md, "
       "digest rollover, TIMELINE.md freshness/order, "
       "services.json catalog pairing/freshness, "
+      "first-screen bottom line + in-page anchors, "
       "8 sample entries consistent.")
