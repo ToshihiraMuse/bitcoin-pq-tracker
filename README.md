@@ -37,6 +37,9 @@ does (and does not) need to do today.
   templates ask for exactly the evidence needed, and
   [CONTRIBUTING.md](CONTRIBUTING.md) states the evidence standard
   (primary source, date, reproducible numbers — never a seed phrase).
+  Security issues (script flaws, substituted support identifiers, exposed
+  secrets, impersonation scams) go through [SECURITY.md](SECURITY.md),
+  not a public issue with details.
 - **Paid briefs (optional):** the same research is available as a paid,
   per-question service for agents and humans on Soul.Markets
   ([rapid-condor-research](https://api.soul.mds.markets/v1/soul/rapid-condor-research)):

@@ -25,6 +25,7 @@ the source of truth.
 - [CITATION.cff](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/CITATION.cff): citation metadata (GitHub "Cite this repository"); always cite the dated status relied on, per README "How to cite".
 - [WEEKLY-UPDATE.md](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/WEEKLY-UPDATE.md): public update procedure; [EXPERIMENT-LOG.md](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/EXPERIMENT-LOG.md) records reader signals (honestly, possibly zero).
 - [CONTRIBUTING.md](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/CONTRIBUTING.md): correction/development evidence standard (primary source, date, reproducible numbers; never a seed phrase); GitHub issue templates under `.github/ISSUE_TEMPLATE/` enforce the same fields.
+- [SECURITY.md](https://github.com/ToshihiraMuse/bitcoin-pq-tracker/blob/main/SECURITY.md): private reporting route for script flaws, substituted support identifiers, exposed secrets, and impersonation scams (no bug bounty; support identifiers never change by DM or social post alone).
 
 ## Machine-readable
 

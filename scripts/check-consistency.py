@@ -55,7 +55,7 @@ check(eth in readme, f"FUNDING.json address {eth} not found in README")
 # 4. Internal markdown links must point at existing files.
 md_files = [ROOT / md for md in
             ("README.md", "TIMELINE.md", "WEEKLY-UPDATE.md", "EXPERIMENT-LOG.md",
-             "FAQ.md", "CONTRIBUTING.md")]
+             "FAQ.md", "CONTRIBUTING.md", "SECURITY.md")]
 for sub in ("digest", "announce"):
     md_files += sorted((ROOT / sub).glob("*.md")) if (ROOT / sub).exists() else []
 for md_path in md_files:
@@ -176,6 +176,27 @@ try:
 except OSError as exc:
     check(False, f"CONTRIBUTING/issue templates unreadable: {exc}")
 
+# 11. SECURITY.md must keep the private reporting route and the anti-scam
+#     commitments intact: what counts, the never-a-secret rule, the honest
+#     no-bounty statement, and support identifiers never changing by DM
+#     alone. Losing any of these silently reopens the impersonation /
+#     address-substitution hole the policy exists to close.
+try:
+    security = (ROOT / "SECURITY.md").read_text()
+    for needle in ("private vulnerability reporting",
+                   "Never include a seed phrase",
+                   "no bug bounty",
+                   "never by direct message",
+                   "impersonating",
+                   "CONTRIBUTING.md"):
+        check(needle in security, f"SECURITY.md missing {needle!r}")
+    check("SECURITY.md" in readme, "README does not link SECURITY.md")
+    check("SECURITY.md" in llms, "llms.txt does not link SECURITY.md")
+    check("SECURITY.md" in contrib,
+          "CONTRIBUTING.md does not link SECURITY.md")
+except OSError as exc:
+    check(False, f"SECURITY.md unreadable: {exc}")
+
 if errors:
     print("INCONSISTENT:")
     for e in errors:
@@ -183,5 +204,5 @@ if errors:
     sys.exit(1)
 print(f"OK: {len(services['services'])} services, support ids, FUNDING, "
       f"internal links, feed.xml, llms.txt, FAQ.md, CITATION.cff, "
-      "CONTRIBUTING.md + issue templates, "
+      "CONTRIBUTING.md + issue templates, SECURITY.md, "
       "8 sample entries consistent.")

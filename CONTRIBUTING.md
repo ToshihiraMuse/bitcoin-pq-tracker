@@ -53,6 +53,10 @@ think it changes (or "none yet — for the timeline").
   migration or correction process will ever ask for one, here or anywhere.
   Issues containing secrets will be closed and the content redacted as far
   as the platform allows; rotate anything you exposed.
+- Security issues — a script flaw, a substituted support identifier, an
+  exposed secret, or an impersonating account — go through
+  [SECURITY.md](SECURITY.md) (private route), not a public issue with
+  details.
 
 ## Pull requests
 
